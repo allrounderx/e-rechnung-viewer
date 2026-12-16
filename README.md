@@ -82,7 +82,8 @@ A zero-dependency viewer for German and European e-invoices: **XRechnung** (CII 
 with embedded XML and **Peppol BIS Billing 3.0**. It renders the invoice as a readable sheet and runs a quick check of
 totals, VAT breakdown, mandatory fields and IBAN checksum. Everything runs in the browser; the file is never uploaded.
 Embedded XML is pulled out of the PDF without pdf.js, using `DecompressionStream`. Drop in `erechnung.js` and
-`erechnung.css` as shown above (the UI text is German). Try it at
+`erechnung.css` as shown above (the UI text is German). Free test files for seven everyday cases from the German
+trades, all passing the KoSIT validator, are in `testdateien/`. Try it at
 [allrounderx.de/e-rechnung-ansehen.html](https://allrounderx.de/e-rechnung-ansehen.html).
 ## Testdateien
 
