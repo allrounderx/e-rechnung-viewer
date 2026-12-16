@@ -12,6 +12,9 @@ alle Mailadressen enden auf `.example`.
 1.6.3, Konfiguration XRechnung 3.0.2 vom 31.08.2026). Ansehen lassen sich alle im
 [E-Rechnung-Viewer](https://allrounderx.de/e-rechnung-ansehen.html).
 
+**Alle Fälle auf einer Seite**, mit Knopf in den Viewer und allen 25 Dateien als ZIP:
+[allrounderx.de/e-rechnung-testdateien.html](https://allrounderx.de/e-rechnung-testdateien.html)
+
 ## Die Fälle
 
 | Datei | Fall | Was daran zu sehen ist |

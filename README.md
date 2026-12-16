@@ -85,12 +85,16 @@ Embedded XML is pulled out of the PDF without pdf.js, using `DecompressionStream
 `erechnung.css` as shown above (the UI text is German). Free test files for seven everyday cases from the German
 trades, all passing the KoSIT validator, are in `testdateien/`. Try it at
 [allrounderx.de/e-rechnung-ansehen.html](https://allrounderx.de/e-rechnung-ansehen.html).
+
 ## Testdateien
 
 Im Ordner [`testdateien/`](testdateien/) liegen sieben Fälle aus dem Handwerk, je als XRechnung in CII und UBL und als
 ZUGFeRD-PDF: Privatkunde mit § 35a und Skonto, Abschlags- und Schlussrechnung mit Einbehalt, § 13b, öffentlicher
 Auftraggeber mit Leitweg-ID, Gutschrift und Storno. Alle bestehen das Prüfwerkzeug der KoSIT. Dazu kommen drei absichtlich
 fehlerhafte Dateien. Sie sind frei verwendbar, auch zum Testen anderer Programme.
+
+Alle Fälle auf einer Seite, mit Knopf in den Viewer und als ZIP:
+[allrounderx.de/e-rechnung-testdateien.html](https://allrounderx.de/e-rechnung-testdateien.html).
 
 ## Lizenz
 
