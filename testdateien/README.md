@@ -27,8 +27,9 @@ alle Mailadressen enden auf `.example`.
 
 Jede Datei gibt es in drei Formen: `.xrechnung-cii.xml`, `.xrechnung-ubl.xml` und `.zugferd.pdf`.
 
-Gutschrift und Storno tragen kein eigenes Leistungsdatum, sie verweisen auf die Rechnung. Die Grobprüfung des Viewers
-gibt dazu einen Hinweis; das Prüfwerkzeug der KoSIT nimmt beide an.
+Gutschrift und Storno tragen kein eigenes Leistungsdatum, sie verweisen auf die Rechnung. Das Prüfwerkzeug der KoSIT
+nimmt beide so an, und auch die Grobprüfung des Viewers verlangt bei einer Gutschrift (381) oder Korrektur (384) mit
+Verweis auf die Rechnung kein eigenes Datum.
 
 ## Absichtlich fehlerhaft
 

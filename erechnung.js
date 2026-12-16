@@ -568,7 +568,11 @@
       (klein ? h : f)("Weder Steuernummer noch USt-IdNr. des Rechnungsstellers stehen in den Daten" + (klein ? " – bei einer Kleinbetragsrechnung bis 250 Euro ist das erlaubt." : ". Eine davon ist Pflicht (§ 14 Abs. 4 Nr. 2 UStG)."));
     }
     var zeilenZeitraum = r.positionen.some(function (p) { return p.zeitraum[0] || p.zeitraum[1]; });
-    if (!r.leistungsdatum && !r.zeitraum[0] && !r.zeitraum[1] && !zeilenZeitraum)
+    /* Gutschrift (381) und Rechnungskorrektur (384) mit Verweis auf die Rechnung (BG-3): Die Leistung und ihr Datum
+       stehen in der Rechnung, auf die sie sich beziehen. Das Prüfwerkzeug der KoSIT nimmt solche Belege ohne eigenes
+       Datum an, und ein Hinweis darauf schickte den Leser einem Fehler nach, den es nicht gibt. */
+    var korrektur = (r.art === "381" || r.art === "384") && !!r.vorrechnung;
+    if (!r.leistungsdatum && !r.zeitraum[0] && !r.zeitraum[1] && !zeilenZeitraum && !korrektur)
       h("Leistungsdatum oder Leistungszeitraum stehen nicht in den Feldern. Sie sind Pflicht (§ 14 Abs. 4 Nr. 6 UStG); manchmal stehen sie nur im Text der Rechnung.");
     if (!fehlend.length && (v.ustid || v.steuernr)) ok("Nummer, Datum, beide Anschriften und die Steuernummer des Absenders sind vorhanden.");
 
