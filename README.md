@@ -1,11 +1,11 @@
-# E-Rechnung-Betrachter
+# E-Rechnung-Viewer
 
 Macht E-Rechnungen im Browser lesbar: **XRechnung** (CII und UBL), **ZUGFeRD/Factur-X** als PDF mit eingebettetem XML
 und **Peppol BIS Billing 3.0**. Dazu kommt eine Grobprüfung der Summen und Pflichtangaben.
 
 **Online ausprobieren:** [allrounderx.de/e-rechnung-ansehen.html](https://allrounderx.de/e-rechnung-ansehen.html)
 
-Der Betrachter entstand für [allrounderX](https://allrounderx.de/), eine Handwerkersoftware mit E-Rechnung.
+Der Viewer entstand für [allrounderX](https://allrounderx.de/), eine Handwerkersoftware mit E-Rechnung.
 Er steht hier als offener Quelltext, damit ihn jeder prüfen, mitnehmen und in eigene Seiten einbauen kann.
 
 ## Was er kann
