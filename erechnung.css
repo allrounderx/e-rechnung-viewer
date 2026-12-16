@@ -1,0 +1,122 @@
+/* E-Rechnung-Betrachter – Darstellung.
+   Dieselben Regeln wie auf https://allrounderx.de/e-rechnung-ansehen.html, ohne die übrige Website.
+   Alles mit „erv-“, damit die Regeln einer einbettenden Seite nicht durchschlagen. Farben stehen als Variablen
+   in :root und lassen sich dort an das eigene Erscheinungsbild anpassen. */
+:root {
+  --ink: #0a1221;
+  --text: #1e293b;
+  --muted: #5c636e;
+  --accent: #0066fd;
+  --accent-dunkel: #0047c2;
+  --accent-hell: #e8f1ff;
+  --mint-hell: #e8f9ee;
+  --bg: #f6f8fc;
+  --weiss: #ffffff;
+  --rand: #e5eaf2;
+  --radius-s: 8px;
+  --radius: 18px;
+  --radius-klein: 12px;
+  --schatten: 0 10px 30px rgba(11, 27, 58, 0.10);
+  --uebergang: 220ms cubic-bezier(.2,.7,.2,1);
+}
+
+/* Knöpfe und Textverweise, die js/erechnung.js setzt */
+.knopf { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; padding: .85rem 1.45rem; border-radius: 999px; font: inherit; font-weight: 700; border: 2px solid transparent; cursor: pointer; white-space: nowrap; text-decoration: none; transition: transform var(--uebergang), border-color var(--uebergang); }
+.knopf--hell { background: #fff; color: var(--ink); border-color: var(--rand); }
+@media (hover: hover) and (pointer: fine) { .knopf:hover { transform: translateY(-2px); } .knopf--hell:hover { border-color: var(--ink); } }
+.textverweis { color: var(--accent-dunkel); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.erv ul { list-style: none; padding-left: 0; }
+.erv h3, .erv h4, .erv p { margin-top: 0; }
+.erv { margin: 0 0 1.8em; }
+.erv-ablage { position: relative; display: grid; gap: .45rem; justify-items: center; padding: clamp(1.6rem, 5vw, 2.6rem) 1.2rem; border: 2px dashed #9fb4d6; border-radius: var(--radius); background: var(--accent-hell); text-align: center; cursor: pointer; transition: border-color var(--uebergang), background-color var(--uebergang); }
+.erv-ablage:hover, .erv-ablage--ziel { border-color: var(--accent); background: #dbe9ff; }
+.erv-ablage:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.erv-eingabe { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.erv-ablage__titel { font-size: clamp(1.1rem, 2.6vw, 1.3rem); font-weight: 700; color: var(--ink); }
+.erv-ablage__titel u { color: var(--accent-dunkel); text-underline-offset: 3px; }
+/* Am Telefon zieht niemand eine Datei: dort steht nur „Datei wählen“. */
+@media (hover: none) { .erv-ziehen { display: none; } }
+.erv-ablage__text { max-width: 34rem; color: var(--muted); font-size: .95rem; }
+.erv-beispielzeile { margin: .8rem 0 0; font-size: .95rem; color: var(--muted); }
+.erv-beispiel { padding: .35rem .1rem; border: 0; background: none; font: inherit; font-weight: 600; color: var(--accent-dunkel); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; }
+.erv-meldung { margin: 1rem 0 0; padding: .8rem 1rem; border-radius: var(--radius-klein); background: var(--bg); color: var(--text); }
+.erv-meldung--fehler { background: #fef2f2; color: #991b1b; }
+.erv-ausgabe { margin-top: 1.6rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+.erv-datei { margin: 0; color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+.erv-pruefung { padding: 1rem 1.2rem; border-radius: var(--radius-klein); border: 1px solid; }
+.erv-pruefung:focus { outline: none; }
+.erv-pruefung--ok { background: var(--mint-hell); border-color: #bbe7c9; }
+.erv-pruefung--hinweis { background: #fff8e6; border-color: #f3d58a; }
+.erv-pruefung--fehler { background: #fef2f2; border-color: #f5c2c2; }
+.erv-pruefung h3 { margin: 0 0 .6rem; font-size: 1.1rem; }
+.erv-pruefung ul { list-style: none; padding-left: 0; gap: .45rem; margin: 0 0 .7rem; }
+.erv-befund { line-height: 1.5; }
+.erv-marke { display: inline-block; min-width: 6.4em; margin-right: .2rem; padding: .05rem .5rem; border-radius: 999px; font-size: .78rem; font-weight: 700; text-align: center; vertical-align: .1em; }
+.erv-befund--ok .erv-marke { background: #c7efd4; color: #14532d; }
+.erv-befund--hinweis .erv-marke { background: #fde7a7; color: #78350f; }
+.erv-befund--fehler .erv-marke { background: #fecaca; color: #991b1b; }
+.erv-klein { display: block; color: var(--muted); font-size: .86rem; }
+.erv-pruefung > .erv-klein { margin: 0; }
+.erv-knoepfe { display: flex; flex-wrap: wrap; gap: .6rem; }
+.erv-knoepfe .knopf { min-height: 44px; }
+.erv-blatt { padding: clamp(1.1rem, 4vw, 2.2rem); border: 1px solid var(--rand); border-radius: var(--radius-klein); background: var(--weiss); box-shadow: var(--schatten); color: var(--text); }
+.erv-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: .6rem 1.2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--ink); }
+.erv-art { margin: 0; color: var(--muted); font-weight: 600; }
+.erv-nummer { margin: .1rem 0 0; font-size: clamp(1.25rem, 3vw, 1.55rem); overflow-wrap: anywhere; }
+.erv-format { margin: 0; padding: .25rem .7rem; border-radius: 999px; background: var(--accent-hell); color: var(--accent-dunkel); font-size: .85rem; font-weight: 600; }
+.erv-parteien { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem 1.4rem; margin: 1.2rem 0; }
+.erv-partei { display: grid; align-content: start; gap: .1rem; overflow-wrap: anywhere; }
+.erv-partei h3 { margin: 0 0 .25rem; font-size: .8rem; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+.erv-partei strong { color: var(--ink); }
+.erv-daten { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: .5rem 1.2rem; margin: 0 0 1.2rem; padding: .9rem 1rem; border-radius: var(--radius-s); background: var(--bg); }
+.erv-daten div { min-width: 0; }
+.erv-daten dt { color: var(--muted); font-size: .8rem; font-weight: 600; }
+.erv-daten dd { margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.erv-rollen { overflow-x: auto; margin: 0 0 1rem; -webkit-overflow-scrolling: touch; }
+.erv-positionen { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.erv-positionen th { padding: .55rem .6rem; border-bottom: 2px solid var(--rand); color: var(--muted); font-size: .8rem; text-align: left; white-space: nowrap; }
+.erv-positionen td { padding: .65rem .6rem; border-bottom: 1px solid var(--rand); vertical-align: top; }
+.erv-positionen .erv-zahl, .erv-summen .erv-zahl { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.erv-pos { color: var(--muted); white-space: nowrap; }
+.erv-bez { min-width: 12rem; }
+.erv-posname { display: block; color: var(--ink); font-weight: 600; }
+.erv-beschreibung { display: block; margin-top: .2rem; white-space: pre-line; color: var(--text); font-size: .88rem; }
+.erv-nebenzeile td { color: var(--muted); font-style: italic; }
+.erv-summen { width: min(100%, 26rem); margin: 0 0 1rem auto; border-collapse: collapse; font-size: .95rem; }
+.erv-summen th { padding: .35rem .6rem .35rem 0; font-weight: 400; text-align: left; color: var(--text); }
+.erv-summen td { padding: .35rem 0; }
+.erv-summen .erv-summe th, .erv-summen .erv-summe td { padding-top: .55rem; border-top: 1px solid var(--ink); font-weight: 700; color: var(--ink); }
+.erv-hinweistext { margin: 0 0 .6rem; white-space: pre-line; font-size: .92rem; }
+.erv-abschnitt { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--rand); }
+.erv-abschnitt h4 { margin: 0 0 .7rem; }
+.erv-abschnitt .erv-daten { margin-bottom: .7rem; }
+.erv-anlagen { list-style: none; padding-left: 0; margin: 0; gap: .4rem; }
+.erv-anlagen .erv-klein { display: inline; }
+.erv-fuss { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--rand); }
+.erv-fuss .erv-daten { margin: 0; background: none; padding: 0; }
+@media (max-width: 640px) {
+  .erv-positionen { font-size: .88rem; }
+  .erv-positionen th, .erv-positionen td { padding: .5rem .4rem; }
+}
+/* Am Telefon eine Position in zwei Zeilen statt einer Tabelle zum Seitwärtsschieben: oben Nummer und Bezeichnung,
+   darunter Menge, Preis und Steuer klein, rechts der Betrag. Die Spalte USt kann fehlen, der Betrag ist immer die letzte. */
+@media (max-width: 560px) {
+  .erv-positionen thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .erv-positionen, .erv-positionen tbody { display: block; }
+  /* Flex mit Umbruch statt Raster: Große Beträge und lange Einheiten brechen um, statt über den Rand zu laufen. */
+  .erv-positionen tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .7rem; padding: .7rem 0 .7rem 2.5rem; border-bottom: 1px solid var(--rand); position: relative; }
+  .erv-positionen td { padding: 0; border: 0; }
+  .erv-positionen td.erv-pos { position: absolute; left: 0; top: .7rem; }
+  .erv-positionen td.erv-bez { flex: 1 0 100%; min-width: 0; }
+  .erv-positionen td.erv-zahl { text-align: left; color: var(--muted); font-size: .84rem; }
+  .erv-positionen td.erv-zahl:last-child { margin-left: auto; text-align: right; color: var(--ink); font-weight: 600; font-size: .9rem; }
+}
+/* Drucken: nur das Blatt, ohne Kopf, Fuß und Prüfung (Klasse von js/erechnung.js, bis „afterprint“). */
+@media print {
+  html.erv-druck body * { visibility: hidden; }
+  html.erv-druck .erv-blatt, html.erv-druck .erv-blatt * { visibility: visible; }
+  html.erv-druck .erv-blatt { position: absolute; left: 0; top: 0; width: 100%; border: 0; box-shadow: none; padding: 0; }
+  html.erv-druck .erv-rollen { overflow: visible; }
+}
+
+@media (prefers-reduced-motion: reduce) { .erv-ablage, .knopf { transition: none; } }

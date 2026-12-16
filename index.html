@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-Rechnung ansehen – XRechnung und ZUGFeRD im Browser</title>
+  <meta name="description" content="XRechnung (CII und UBL) und ZUGFeRD-PDF im Browser lesbar machen, mit Grobprüfung. Die Datei verlässt den Rechner nicht.">
+  <!-- Die gepflegte Fassung steht auf allrounderx.de; eine Kopie dieser Seite (etwa über GitHub Pages) soll ihr in der
+       Suche keine Konkurrenz machen. -->
+  <link rel="canonical" href="https://allrounderx.de/e-rechnung-ansehen.html">
+  <link rel="stylesheet" href="erechnung.css">
+  <style>
+    body { margin: 0; font-family: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--text); background: var(--bg); line-height: 1.55; }
+    .seite { max-width: 60rem; margin: 0 auto; padding: clamp(1.2rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2rem); }
+    h1 { margin: 0 0 .4rem; color: var(--ink); font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.2; }
+    .einleitung { margin: 0 0 1.6rem; max-width: 42rem; }
+    .fuss { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rand); color: var(--muted); font-size: .92rem; }
+    a { color: var(--accent-dunkel); }
+  </style>
+</head>
+<body>
+  <main class="seite">
+    <h1>E-Rechnung ansehen</h1>
+    <p class="einleitung">XRechnung oder ZUGFeRD öffnen und als lesbares Blatt sehen, mit Grobprüfung der Summen und Pflichtangaben.
+      Alles läuft im Browser: Die Datei wird nicht hochgeladen.</p>
+
+    <div class="erv" data-erechnung>
+      <label class="erv-ablage" data-er="ablage">
+        <input type="file" accept=".xml,.pdf,application/xml,text/xml,application/pdf" data-er="datei" class="erv-eingabe">
+        <span class="erv-ablage__titel"><span class="erv-ziehen">E-Rechnung hierher ziehen oder </span><u>Datei wählen</u></span>
+        <span class="erv-ablage__text">XRechnung als XML (CII oder UBL) oder ZUGFeRD-PDF · Die Datei bleibt auf Ihrem Rechner, nichts wird hochgeladen.</span>
+      </label>
+      <p class="erv-beispielzeile">Keine Datei zur Hand? <button type="button" class="textverweis erv-beispiel" data-er="beispiel" data-quelle="beispiele/xrechnung-beispiel.xml">Beispiel ansehen</button> (XRechnung mit erfundenen Daten)</p>
+      <p class="erv-meldung" data-er="meldung" role="status" hidden></p>
+      <noscript><p class="erv-meldung erv-meldung--fehler">Der Betrachter braucht JavaScript. Er läuft ganz im Browser.</p></noscript>
+      <div class="erv-ausgabe" data-er="ausgabe" hidden></div>
+    </div>
+
+    <p class="fuss">Ein Werkzeug von <a href="https://allrounderx.de/">allrounderX – Handwerkersoftware mit E-Rechnung</a>.
+      Online nutzen: <a href="https://allrounderx.de/e-rechnung-ansehen.html">allrounderx.de/e-rechnung-ansehen.html</a></p>
+  </main>
+  <script src="erechnung.js" defer></script>
+</body>
+</html>
