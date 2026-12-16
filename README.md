@@ -84,6 +84,13 @@ totals, VAT breakdown, mandatory fields and IBAN checksum. Everything runs in th
 Embedded XML is pulled out of the PDF without pdf.js, using `DecompressionStream`. Drop in `erechnung.js` and
 `erechnung.css` as shown above (the UI text is German). Try it at
 [allrounderx.de/e-rechnung-ansehen.html](https://allrounderx.de/e-rechnung-ansehen.html).
+## Testdateien
+
+Im Ordner [`testdateien/`](testdateien/) liegen sieben Fälle aus dem Handwerk, je als XRechnung in CII und UBL und als
+ZUGFeRD-PDF: Privatkunde mit § 35a und Skonto, Abschlags- und Schlussrechnung mit Einbehalt, § 13b, öffentlicher
+Auftraggeber mit Leitweg-ID, Gutschrift und Storno. Alle bestehen das Prüfwerkzeug der KoSIT. Dazu kommen drei absichtlich
+fehlerhafte Dateien. Sie sind frei verwendbar, auch zum Testen anderer Programme.
+
 ## Lizenz
 
 [MIT](LICENSE). Rückmeldungen und Fehlerberichte gern als Issue oder an hallo@allrounderx.de.
