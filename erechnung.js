@@ -1,8 +1,8 @@
 /* E-Rechnung ansehen (e-rechnung-ansehen.html): liest XRechnung (CII und UBL) und ZUGFeRD/Factur-X-PDFs im Browser und
    zeigt sie als Blatt, dazu eine Grobprüfung (Summen, Pflichtangaben, Profil, IBAN).
 
-   Die Datei verlässt den Rechner nicht – kein Abruf, kein Hochladen. Nur das Beispiel kommt vom Server, und zwar als
-   eigene Datei dieser Website.
+   Die Datei verlässt den Rechner nicht – kein Abruf, kein Hochladen. Nur das Beispiel und die Testdateien kommen vom
+   Server, und zwar als eigene Dateien dieser Website.
 
    Ein PDF wird nach dem eingebetteten XML durchsucht: Ein Strom darf nie in einem Objektstrom stecken (PDF 1.7, 7.5.7),
    die Anlage steht also immer offen in der Datei, roh oder mit Flate gepackt. Entpackt wird mit DecompressionStream –
@@ -926,13 +926,24 @@
     e.preventDefault();
     oeffnen(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]);
   });
-  if (beispiel) beispiel.addEventListener("click", async function () {
-    melden("Lade das Beispiel …");
+  async function laden(quelle, name) {
+    melden("Lade " + name + " …");
     try {
-      var antwort = await fetch(beispiel.getAttribute("data-quelle"));
+      var antwort = await fetch(quelle);
       if (!antwort.ok) throw new Error();
-      zeigen(await lesenDatei(new Uint8Array(await antwort.arrayBuffer())), "Beispiel mit erfundenen Daten");
-    } catch (f) { melden("Das Beispiel ließ sich nicht laden.", "fehler"); }
+      zeigen(await lesenDatei(new Uint8Array(await antwort.arrayBuffer())), name);
+    } catch (f) { melden("Die Datei ließ sich nicht laden.", "fehler"); }
+  }
+  if (beispiel) beispiel.addEventListener("click", function () {
+    laden(beispiel.getAttribute("data-quelle"), "Beispiel mit erfundenen Daten");
+  });
+  /* Knöpfe außerhalb des Feldes (Testdateien auf e-rechnung-testdateien.html): data-er-quelle nennt eine Datei dieser
+     Website. Ohne Skript täten sie nichts, deshalb stehen sie verborgen in der Seite, und erst hier werden sie gezeigt. */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-er-quelle]"), function (knopf) {
+    knopf.hidden = false;
+    knopf.addEventListener("click", function () {
+      laden(knopf.getAttribute("data-er-quelle"), knopf.getAttribute("data-er-name") || "Testdatei");
+    });
   });
   window.addEventListener("afterprint", function () { document.documentElement.classList.remove("erv-druck"); });
   feld.classList.add("erv--bereit");
